@@ -42,4 +42,9 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
+
+    public function alugueis()
+    {
+        return $this->hasMany(Aluguel::class, 'usuario_id');
+    }
 }

@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Carros</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 30px; padding-top: 36px; background-color: #1a1919 }
-        .box { max-width: 80%; margin: 0 auto; padding: 24px; border-radius: 10px; background-color: #3b3b3b; }
+        body { font-family: Arial, sans-serif; margin: 30px; padding-top: 36px; background-color: #adadad }
+        .box { max-width: 80%; margin: 0 auto; padding: 24px; border-radius: 10px; background-color: #9b9494; }
         input[type="text"] { width: 30%; padding: 10px; }
         input[type="number"] { width: 30%; padding: 10px; }
         button { padding: 8px 12px; cursor: pointer; }
@@ -46,11 +46,11 @@
                 <div class="row-2">
                     <input type="number" name="ano" disabled value="{{ $carro->ano }}">
                     <input type="number" name="preco_diaria" step="0.01" disabled value="{{ $carro->preco_diaria }}">
-                    <input type="text" name="descricao" disabled value="{{ $carro->descricao }}">
+                    <input type="text" name="descricao" disabled value="Descrição -  {{ $carro->descricao }}">
                 </div>
 
                 <div class="row-3">
-                    <input type="text" name="status" disabled value="{{ $carro->status }}">
+                    <input type="text" name="status" disabled value="{{ ucfirst($carro->status) }}">
                 </div>
             </form>
 
@@ -75,8 +75,21 @@
     {{--Cadastrar Novo Veículo--}}
     <div class="btn-criar">
         <a href="{{ route('carros.create') }}">
-        <button type="button">Novo veículo</button>
-    </a>
+            <button type="button">Novo veículo</button>
+        </a>
+    </div>
+
+    {{--Meus Clientes--}}
+    <div class="btn-criar">
+        <a href="{{ route('clientes.index') }}">
+            <button type="button">Meus Clientes</button>
+        </a>
+    </div>
+
+    <div class="btn-criar">
+        <a href="{{ route('alugueis.index') }}">
+            <button type="button">Aluguéis</button>
+        </a>
     </div>
     
 </div>

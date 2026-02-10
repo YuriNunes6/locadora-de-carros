@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AluguelController;
 use App\Http\Controllers\CarroController;
 use App\Http\Controllers\ClienteController;
 use Illuminate\Support\Facades\Route;
@@ -36,3 +37,21 @@ Route::put('/clientes/{cliente}', [ClienteController::class, 'update'])
 
 Route::delete('/clientes/{cliente}', [ClienteController::class, 'destroy'])
     ->name('clientes.destroy');
+
+//Alugueis
+Route::get('/alugueis', [AluguelController::class, 'index'])->name('alugueis.index');
+
+Route::get('/alugueis/create', [AluguelController::class, 'create'])
+    ->name('alugueis.create');
+
+Route::post('/alugueis', [AluguelController::class, 'store'])
+    ->name('alugueis.store');
+
+Route::get('/alugueis/{aluguel}/edit', [AluguelController::class, 'edit'])
+    ->name('alugueis.edit');
+
+Route::put('/alugueis/{aluguel}', [AluguelController::class, 'update'])
+    ->name('alugueis.update');
+
+Route::delete('/alugueis/{aluguel}', [AluguelController::class, 'destroy'])
+    ->name('alugueis.destroy');

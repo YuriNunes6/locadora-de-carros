@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Aluguel;
 
 class Carro extends Model
 {
@@ -18,4 +19,10 @@ class Carro extends Model
         'descricao',
         'status',
     ];
+
+    public function alugueis()
+    {
+        return $this->hasMany(Aluguel::class);
+    }
+
 }

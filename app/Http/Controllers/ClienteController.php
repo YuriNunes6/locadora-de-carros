@@ -14,7 +14,7 @@ class ClienteController extends Controller
     {
         $clientes = Cliente::all();
 
-        return view ('clientes.index', compact('carros'));
+        return view ('clientes.index', compact('clientes'));
     }
 
     /**
@@ -33,9 +33,13 @@ class ClienteController extends Controller
         $validated = $request->validate([
             'nome' => 'required|string|min:4',
             'email' => 'required|string|unique:clientes,email',
-            'senha' => 'required|integer|min:8|max:12',
+            'senha' => 'required|integer|min:8',
             'status' => 'required|in:ativo,inativo',
         ]);
+
+        Cliente::create($validated);
+
+        return redirect()->route('clientes.index')->with('success', 'Cliente cadastrado com sucesso!');
     }
 
     /**
@@ -51,8 +55,6 @@ class ClienteController extends Controller
      */
     public function edit(Cliente $cliente)
     {
-        $cliente = Cliente::findOrFail($id);
-
         return view('clientes.edit', compact('cliente'));
     }
 
@@ -61,16 +63,14 @@ class ClienteController extends Controller
      */
     public function update(Request $request, Cliente $cliente)
     {
-        $cliente = Cliente::findOrFail($id);
-
         $validated = $request->validate([
             'nome' => 'required|string|min:4',
-            'email' => 'required|string|unique:clientes,email',
-            'senha' => 'required|integer|min:8|max:12',
+            'email' => 'required|string|unique:clientes,email,' . $cliente->id,
+            'senha' => 'required|integer|min:8',
             'status' => 'required|in:ativo,inativo',
         ]);
 
-        $carro->update($validated);
+        $cliente->update($validated);
 
         return redirect()-> route('clientes.index');
     }
@@ -80,8 +80,7 @@ class ClienteController extends Controller
      */
     public function destroy(Cliente $cliente)
     {
-        $carro = Cliente::findOrFail($id);
-        $carro->delete();
+        $cliente->delete();
 
         return redirect()-> route('clientes.index');
     }

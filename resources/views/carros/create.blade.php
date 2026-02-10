@@ -61,7 +61,7 @@
         <div class="btn-container">
             <button class="btn-acoes" type="submit">Confirmar</button>
             <a href="{{ route('carros.index') }}">
-                <button type="button" class="btn-acoes">Meus Clientes</button>
+                <button type="button" class="btn-acoes">Voltar</button>
             </a>
         </div>
     </form>
