@@ -1,179 +1,105 @@
-<!doctype html>
-<html lang="pt-br">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Aluguéis</title>
+{{-- resources/views/alugueis/index.blade.php --}}
+@extends('layouts.app') {{-- Herdando o layout base --}}
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 30px;
-            padding-top: 36px;
-            background-color: #adadad;
-        }
+@section('title', 'Aluguéis') {{-- Título da página --}}
 
-        .box {
-            max-width: 80%;
-            margin: 0 auto;
-            padding: 24px;
-            border-radius: 10px;
-            background-color: #9b9494;
-        }
+@section('content')
+<div class="container my-5">
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-4">
 
-        input[type="text"], input[type="date"] {
-            width: 30%;
-            padding: 10px;
-        }
+            <h1 class="text-center mb-4">Aluguéis</h1>
 
-        button {
-            padding: 8px 12px;
-            cursor: pointer;
-        }
+            {{-- Listagem de aluguéis --}}
+            @forelse($alugueis as $aluguel)
+                <div class="card mb-3">
+                    <div class="card-body">
 
-        .row {
-            display: flex;
-            gap: 10px;
-            padding: 4px 0;
-        }
+                        <h2 class="h5 text-dark mb-3">
+                            {{ $aluguel->cliente->nome }} — {{ $aluguel->carro->modelo }}
+                        </h2>
 
-        .row-2 {
-            display: flex;
-            gap: 10px;
-            padding-top: 8px;
-        }
+                        {{-- Informações principais --}}
+                        <div class="row g-3 mb-2">
+                            <div class="col-md-4">
+                                <input type="text" class="form-control" disabled value="Cliente: {{ $aluguel->cliente->nome }}">
+                            </div>
+                            <div class="col-md-4">
+                                <input type="text" class="form-control" disabled value="Carro: {{ $aluguel->carro->modelo }}">
+                            </div>
+                            <div class="col-md-4">
+                                <input type="text" class="form-control" disabled value="Placa: {{ $aluguel->carro->placa }}">
+                            </div>
+                        </div>
 
-        .aluguel {
-            padding: 12px;
-            border: 1px solid #858585;
-            margin-top: 12px;
-            border-radius: 8px;
-            background-color: #8f8f8f;
-        }
+                        {{-- Datas --}}
+                        <div class="row g-3 mb-2">
+                            <div class="col-md-4">
+                                <input type="date" class="form-control" disabled value="{{ $aluguel->data_inicio }}">
+                            </div>
+                            <div class="col-md-4">
+                                <input type="date" class="form-control" disabled value="{{ $aluguel->data_final_prevista }}">
+                            </div>
+                            <div class="col-md-4">
+                                <input type="text" class="form-control" disabled value="Entrega: {{ $aluguel->data_final_entregue ?? '—' }}">
+                            </div>
+                        </div>
 
-        .btn-container {
-            padding-top: 12px;
-            display: flex;
-            gap: 8px;
-        }
+                        {{-- Status --}}
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-4">
+                                <input type="text" class="form-control" disabled value="Status: {{ ucfirst($aluguel->status) }}">
+                            </div>
+                        </div>
 
-        .btn-acoes {
-            padding: 10px;
-            cursor: pointer;
-        }
+                        {{-- Ações --}}
+                        <div class="d-flex gap-2">
+                            @if($aluguel->status === 'aberto')
+                                <a href="{{ route('alugueis.edit', $aluguel) }}" class="btn btn-primary">
+                                    Editar
+                                </a>
+                            @endif
 
-        .btn-criar {
-            text-align: center;
-            margin-top: 20px;
-        }
+                            @if(in_array($aluguel->status, ['aberto', 'finalizado', 'cancelado']))
+                                <form action="{{ route('alugueis.destroy', $aluguel) }}" method="POST">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-danger"
+                                            onclick="return confirm('Deseja remover este aluguel?')">
+                                        Remover
+                                    </button>
+                                </form>
+                            @endif
+                        </div>
 
-        .btn-criar button {
-            width: 100%;
-            padding: 10px;
-            border-radius: 5px;
-            background-color: #FF5C00;
-            border: none;
-            cursor: pointer;
-        }
+                    </div>
+                </div>
+            @empty
+                <div class="alert alert-info text-center">
+                    Nenhum aluguel registrado.
+                </div>
+            @endforelse
 
-        h1 {
-            text-align: center;
-        }
-
-        h2 {
-            color: white;
-            margin-bottom: 6px;
-        }
-    </style>
-</head>
-
-<body>
-
-<div class="box">
-    <h1>Aluguéis Registrados</h1>
-
-    {{-- Listagem --}}
-    @forelse($alugueis as $aluguel)
-        <div class="aluguel">
-
-            <h2>
-                {{ $aluguel->cliente->nome }} —
-                {{ $aluguel->carro->modelo }}
-            </h2>
-
-            {{-- Informações principais --}}
-            <div class="row">
-                <input type="text" disabled value="Cliente: {{ $aluguel->cliente->nome }}">
-                <input type="text" disabled value="Carro: {{ $aluguel->carro->modelo }}">
-                <input type="text" disabled
-                value="Placa: {{ $aluguel->carro->placa }}">
+            {{-- Botões --}}
+            <div class="row mt-4 g-3">
+                <div class="col-md-4">
+                    <a href="{{ route('alugueis.create') }}" class="btn btn-warning w-100">
+                        Novo Aluguel
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="{{ route('carros.index') }}" class="btn btn-secondary w-100">
+                        Meus Veículos
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="{{ route('clientes.index') }}" class="btn btn-success w-100">
+                        Meus Clientes
+                    </a>
+                </div>
             </div>
 
-            {{-- Datas --}}
-            <div class="row-2">
-                <input type="date" disabled value="{{ $aluguel->data_inicio }}">
-                <input type="date" disabled value="{{ $aluguel->data_final_prevista }}">
-                <input type="text" disabled
-                       value="Entrega: {{ $aluguel->data_final_entregue ?? '—' }}">
-            </div>
-
-            {{-- Status --}}
-            <div class="row-2">
-                <input type="text" name="status" disabled value="Status: {{ ucfirst($aluguel->status) }}">
-            </div>
-
-            {{-- Ações --}}
-            <div class="btn-container">
-
-                {{-- Editar apenas se estiver aberto --}}
-                @if($aluguel->status === 'aberto')
-                    <form action="{{ route('alugueis.edit', $aluguel) }}" method="GET">
-                        <button type="submit" class="btn-acoes">
-                            Editar
-                        </button>
-                    </form>
-                @endif
-
-                {{-- Cancelar apenas se estiver aberto --}}
-                @if($aluguel->status === 'aberto' || $aluguel->status === 'finalizado' || $aluguel->status === 'cancelado' )
-                    <form action="{{ route('alugueis.destroy', $aluguel) }}" method="POST">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit"
-                                class="btn-acoes"
-                                onclick="return confirm('Deseja remover este aluguel?')">
-                            Remover
-                        </button>
-                    </form>
-                @endif
-
-            </div>
         </div>
-    @empty
-        <p style="text-align: center;">Nenhum aluguel registrado.</p>
-    @endforelse
-
-    {{-- Criar novo aluguel --}}
-    <div class="btn-criar">
-        <a href="{{ route('alugueis.create') }}">
-            <button type="button">Novo Aluguel</button>
-        </a>
     </div>
-
-    {{-- Voltar para carros --}}
-    <div class="btn-criar">
-        <a href="{{ route('carros.index') }}">
-            <button type="button">Meus Veículos</button>
-        </a>
-    </div>
-
-    <div class="btn-criar">
-        <a href="{{ route('carros.index') }}">
-            <button type="button">Meus Clientes</button>
-        </a>
-    </div>
-
 </div>
-
-</body>
-</html>
+@endsection

@@ -1,67 +1,103 @@
-<!doctype html>
-<html lang="pt-br">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Carro</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 30px; background-color: #82C0D9 }
-        .box { max-width: 80%; margin: 0 auto; padding: 36px; border-radius: 10px; border: 1px solid #F5F5F5; background-color: white; }
-        input[type="text"] { width: 30%; padding: 10px; }
-        input[type="number"] { width: 30%; padding: 10px; }
-        select{ width: 32.2%; padding: 10px; }
-        button { padding: 8px 12px; cursor: pointer; }
-        .row { display: flex; padding: 2px; gap: 10px; align-items: left; }
-        .row-2 { display: flex; padding: 2px; padding-top: 10px; gap: 10px; align-items: left; }
-        .row-3 { display: flex; padding: 2px; padding-top: 10px; gap: 10px; align-items: center; }
-        .btn-container { padding-top: 12px; text-align: center; }
-        .btn-acoes { padding: 8px; width: 100%; cursor: pointer; margin-top: 10px; }
-        h2 { text-align: center; }
-    </style>
-</head>
-<body>
-<div class="box">
-    <h2>Cadastrar Veículo</h2>
+{{-- resources/views/carros/create.blade.php --}}
+@extends('layouts.app') {{-- Herdando o layout base --}}
 
-    {{-- Erros --}}
-    @if ($errors->any())
-        <div style="background:#ffe5e5;padding:12px;border-radius:8px;">
-            <b>Ops:</b>
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
+@section('title', 'Cadastrar Veículo') {{-- Título da página --}}
 
-    {{-- Cadastrar Novo Veículo --}}
-    <form action="{{ route('carros.store') }}" method="POST" style="margin-top: 20px;">
-        @csrf
-        <div class="row">
-                <input type="text" name="marca" placeholder="Informe a marca do veículo..." value="{{ old('marca') }}">
-                <input type="text" name="modelo" placeholder="Informe o modelo do veículo..." value="{{ old('modelo') }}">
-                <input type="text" name="placa" placeholder="Informe a placa do veículo..." value="{{ old('placa') }}">
-        </div>
+@section('content')
+<div class="container my-5">
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-4">
 
-        <div class="row-2">
-            <input type="text" name="descricao" placeholder="Insira uma descrição (opcional)" value="{{ old('descricao') }}">
-            <input type="number" name="ano" placeholder="Informe o ano do veículo..." value="{{ old('ano') }}">
-            <input type="number" name="preco_diaria" step="0.01" placeholder="Informe a diária do veículo..." value="{{ old('preco_diaria') }}">
-        </div>
+            <h2 class="text-center mb-4">Cadastrar Veículo</h2>
 
-        <div class="row-3"> 
-            <select name="status">
-                    <option value="disponivel">Disponível</option>
-                    <option value="alugado">Alugado</option>
-                    <option value="manutencao">Em manutenção</option>
-            </select>
-        </div>
+            {{-- Erros --}}
+            @if ($errors->any())
+                <div class="alert alert-danger">
+                    <strong>Ops!</strong>
+                    <ul class="mb-0 mt-2">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
 
-        <div class="btn-container">
-            <button class="btn-acoes" type="submit">Confirmar</button>
-            <a href="{{ route('carros.index') }}">
-                <button type="button" class="btn-acoes">Voltar</button>
-            </a>
+            {{-- Formulário --}}
+            <form action="{{ route('carros.store') }}" method="POST">
+                @csrf
+
+                {{-- Linha 1 --}}
+                <div class="row g-3 mb-3">
+                    <div class="col-md-4">
+                        <input type="text"
+                               name="marca"
+                               class="form-control"
+                               placeholder="Informe a marca do veículo..."
+                               value="{{ old('marca') }}">
+                    </div>
+
+                    <div class="col-md-4">
+                        <input type="text"
+                               name="modelo"
+                               class="form-control"
+                               placeholder="Informe o modelo do veículo..."
+                               value="{{ old('modelo') }}">
+                    </div>
+
+                    <div class="col-md-4">
+                        <input type="text"
+                               name="placa"
+                               class="form-control"
+                               placeholder="Informe a placa do veículo..."
+                               value="{{ old('placa') }}">
+                    </div>
+                </div>
+
+                {{-- Linha 2 --}}
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <input type="text"
+                               name="descricao"
+                               class="form-control"
+                               placeholder="Insira uma descrição (opcional)"
+                               value="{{ old('descricao') }}">
+                    </div>
+
+                    <div class="col-md-3">
+                        <input type="number"
+                               name="ano"
+                               class="form-control"
+                               placeholder="Ano"
+                               value="{{ old('ano') }}">
+                    </div>
+
+                    <div class="col-md-3">
+                        <input type="number"
+                               name="preco_diaria"
+                               step="0.01"
+                               class="form-control"
+                               placeholder="Diária (R$)"
+                               value="{{ old('preco_diaria') }}">
+                    </div>
+                </div>
+
+                {{-- Status --}}
+                <div class="mb-4">
+                    <select name="status" class="form-select">
+                        <option value="disponivel">Disponível</option>
+                        <option value="alugado">Alugado</option>
+                        <option value="manutencao">Em manutenção</option>
+                    </select>
+                </div>
+
+                {{-- Botões --}}
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-success w-100">Confirmar</button>
+                    <a href="{{ route('carros.index') }}" class="btn btn-outline-secondary w-100">Voltar</a>
+                </div>
+
+            </form>
         </div>
-    </form>
+    </div>
+</div>
+@endsection
