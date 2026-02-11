@@ -139,6 +139,7 @@
         <div class="item">Ano: {{ $carro->ano }}</div>
         <div class="item">Diária: R$ {{ $carro->preco_diaria }}</div>
         <div class="item">{{ ucfirst($carro->status) }}</div>
+        <div class="item">Descrição: {{ ($carro->descricao) }}</div>
       </div>
 
       <div class="d-flex justify-content-center gap-2 mt-3">
